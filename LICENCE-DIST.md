@@ -61,9 +61,7 @@ notices are included when distributing the code in binary form.
 These notices are listed below.
 
 
-========================
-Overall copyright notice
-========================
+### Overall copyright notice
 
 Copyright (c) 2009, 2010, 2011, 2012, 2013 by the mingw-w64 project
 
@@ -103,9 +101,7 @@ LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
 NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
 EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-======================================== 
-getopt, getopt_long, and getop_long_only
-======================================== 
+### getopt, getopt_long, and getop_long_only
 
 Copyright (c) 2002 Todd C. Miller <Todd.Miller@courtesan.com> 
  
@@ -155,9 +151,7 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
 
-===============================================================
-gdtoa: Converting between IEEE floating point numbers and ASCII
-===============================================================
+### gdtoa: Converting between IEEE floating point numbers and ASCII
 
 The author of this software is David M. Gay.
 
@@ -237,9 +231,7 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 
-=========================
-Parts of the math library
-=========================
+### Parts of the math library
 
 Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
 
@@ -272,9 +264,9 @@ in MinGW runtime. At least on follow-up it is marked that debian sees the
 version a-like BSD one. As MinGW.org (where those cephes parts are coming
 from) distributes them now over 6 years, it should be fine.
 
-=================================================
-Some string, memory and time conversion functions
-=================================================
+
+### Some string, memory and time conversion functions
+
 
 Copyright © 2005-2020 Rich Felker, et al.
 
@@ -297,9 +289,7 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-===================================
-Headers and IDLs imported from Wine
-===================================
+### Headers and IDLs imported from Wine
 
 Some header and IDL files were imported from the Wine project. These files
 are prominent maked in source. Their copyright belongs to contributors and
