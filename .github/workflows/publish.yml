@@ -1,3 +1,6 @@
+on:
+  workflow_dispatch:
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -10,4 +13,4 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
-      - run: npx @vscode/vsce publish --oidc
+      - run: npx @vscode/vsce publish --oidc --no-dependencies

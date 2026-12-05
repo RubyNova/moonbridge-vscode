@@ -1,0 +1,122 @@
+{
+  "publisher": "rubynovadev-tools",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/RubyNova/moonbridge-vscode.git"
+  },
+  "name": "moonbridge-vscode",
+  "displayName": "moonbridge-vscode",
+  "description": "A DAP bridge and debugger for Lua, written in Rust.",
+  "version": "0.0.1",
+  "icon": "images/moonbridgelogo2.png",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onDebugResolve:moonbridge"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "breakpoints": [
+      {
+        "language": "lua"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "moonbridge",
+        "languages": [
+          "lua"
+        ],
+        "label": "Moonbridge Debug",
+        "linux": {
+          "program": "./bin/linux-x64/moonbridge"
+        },
+        "osx": {
+          "program": "./bin/darwin-arm64/moonbridge"
+        },
+        "windows": {
+          "program": "./bin/win32-x64/moonbridge.exe"
+        },
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "The Lua script to debug.",
+                "default": "${file}"
+              },
+              "luaExecutable": {
+                "type": "string",
+                "description": "How the lua executable should be executed by Moonbridge. Can either be a terminal command or an absolute path to the lua interpreter.",
+                "default": "lua"
+              },
+              "cwd": {
+                "type": "string",
+                "description": "The working directory for the Lua process."
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Pause when the Lua script starts.",
+                "default": false
+              },
+              "args": {
+                "type": "array",
+                "description": "Arguments passed to the Lua script.",
+                "items": {
+                  "type": "string"
+                },
+                "default": []
+              },
+              "env": {
+                "type": "object",
+                "description": "Environment variables for the Lua process.",
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "default": {}
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "name": "Debug Lua with Moonbridge",
+            "type": "moonbridge",
+            "request": "launch",
+            "program": "${file}",
+            "stopOnEntry": false
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
